@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Diagnóstico - Matemáticas Discretas</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            background-color: #e8f5e9;
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+        
+        .form-container { max-width: 640px; margin: 0 auto; }
+        
+        .header-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 12px;
+            border-top: 10px solid #2e7d32;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .header-card h1 { font-size: 32px; font-weight: 400; color: #202124; margin-bottom: 8px; }
+        
+        .header-card .description {
+            color: #5f6368;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #dadce0;
+        }
+        
+        .required-text { color: #d93025; font-size: 14px; margin-top: 16px; }
+        
+        .question-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            border-left: 4px solid transparent;
+            transition: border-color 0.2s;
+        }
+        
+        .question-card:focus-within { border-left-color: #2e7d32; }
+        
+        .question-card.section-header {
+            background: #2e7d32;
+            color: white;
+            padding: 16px 24px;
+        }
+        
+        .question-card.section-header h2 { font-size: 16px; font-weight: 500; }
+        
+        .question-title { font-size: 14px; color: #202124; margin-bottom: 16px; line-height: 1.5; }
+        .question-title .required { color: #d93025; margin-left: 4px; }
+        .question-number { font-weight: 500; }
+        
+        .options-list { list-style: none; }
+        
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+        
+        .option-item:hover {
+            background-color: #f8f9fa;
+            margin: 0 -24px;
+            padding: 8px 24px;
+        }
+        
+        .radio-custom {
+            width: 20px; height: 20px;
+            border: 2px solid #5f6368;
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        
+        .option-item input[type="radio"] { display: none; }
+        .option-item input[type="radio"]:checked + .radio-custom { border-color: #2e7d32; }
+        .option-item input[type="radio"]:checked + .radio-custom::after {
+            content: '';
+            width: 10px; height: 10px;
+            background: #2e7d32;
+            border-radius: 50%;
+        }
+        
+        .option-label { font-size: 14px; color: #202124; }
+        
+        .text-input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #dadce0;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #202124;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .text-input:focus { border-bottom: 2px solid #2e7d32; }
+        .text-input::placeholder { color: #80868b; }
+        
+        textarea.text-input {
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .formula-display {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin: 12px 0;
+            text-align: center;
+            font-size: 18px;
+            color: #202124;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .sub-question {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #f1f3f4;
+        }
+        
+        .sub-question-label { font-size: 14px; color: #5f6368; margin-bottom: 8px; }
+        
+        .submit-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+        
+        .submit-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover { background: #1b5e20; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        
+        .clear-form {
+            color: #2e7d32;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 10px 16px;
+        }
+        
+        .clear-form:hover { background: #e8f5e9; border-radius: 4px; }
+        
+        .footer-text { text-align: center; color: #5f6368; font-size: 12px; margin-top: 24px; }
+        
+        /* Admin panel */
+        .admin-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px; right: 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 999;
+        }
+        
+        .admin-toggle.visible { display: block; }
+        .admin-toggle:hover { background: #1b5e20; }
+        
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: white;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .admin-panel.active { display: block; }
+        
+        .admin-header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .admin-header h2 { font-weight: 400; font-size: 18px; }
+        
+        .admin-content { padding: 20px; max-width: 1400px; margin: 0 auto; }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e8e8e8;
+        }
+        
+        .admin-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #5f6368;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+        
+        .admin-tab:hover { color: #2e7d32; background: #f8f9fa; }
+        .admin-tab.active { color: #2e7d32; border-bottom-color: #2e7d32; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .admin-actions { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        
+        .admin-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .admin-btn:hover { background: #1b5e20; }
+        .admin-btn.success { background: #1565c0; }
+        .admin-btn.success:hover { background: #0d47a1; }
+        .admin-btn.danger { background: #d93025; }
+        .admin-btn.danger:hover { background: #c5221f; }
+        
+        .close-admin { background: none; border: none; color: white; font-size: 28px; cursor: pointer; }
+        
+        .table-wrapper { overflow-x: auto; }
+        
+        .responses-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 1200px;
+        }
+        
+        .responses-table th, .responses-table td {
+            border: 1px solid #dadce0;
+            padding: 8px 6px;
+            text-align: left;
+        }
+        
+        .responses-table th {
+            background: #f8f9fa;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+        }
+        
+        .responses-table tr:nth-child(even) { background: #fafafa; }
+        .responses-table .correct-cell { background: #e6f4ea; color: #1e8e3e; font-weight: 500; }
+        .responses-table .incorrect-cell { background: #fce8e6; color: #d93025; }
+        
+        .no-responses { text-align: center; padding: 40px; color: #5f6368; }
+        
+        .response-count {
+            background: #e8f5e9;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+        
+        .import-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .import-section h3 { margin-bottom: 12px; color: #202124; }
+        
+        .import-textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+        
+        /* QR Section */
+        .qr-section { text-align: center; padding: 30px; }
+        
+        .qr-container {
+            display: inline-block;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+        
+        .qr-title { font-size: 24px; color: #202124; margin-bottom: 8px; }
+        .qr-subtitle { font-size: 14px; color: #5f6368; margin-bottom: 24px; }
+        
+        #qrcode { display: inline-block; padding: 16px; background: white; border-radius: 8px; }
+        #qrcode img { display: block; }
+        
+        .qr-url {
+            margin-top: 20px;
+            padding: 12px 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+            color: #5f6368;
+        }
+        
+        .qr-actions { margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        
+        .qr-instructions {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 24px;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .qr-instructions h4 { color: #2e7d32; margin-bottom: 12px; }
+        .qr-instructions ol { margin-left: 20px; color: #333; }
+        .qr-instructions li { margin-bottom: 8px; font-size: 14px; }
+        
+        .qr-warning {
+            background: #fff3e0;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            color: #e65100;
+            font-size: 13px;
+        }
+        
+        .fullscreen-qr {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: white;
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .fullscreen-qr.active { display: flex; }
+        .fullscreen-qr .qr-title { font-size: 36px; margin-bottom: 16px; }
+        .fullscreen-qr .qr-subtitle { font-size: 20px; margin-bottom: 40px; }
+        
+        .fullscreen-qr #qrcode-fullscreen {
+            padding: 24px;
+            background: white;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+            border-radius: 16px;
+        }
+        
+        .fullscreen-qr .close-fullscreen {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .fullscreen-qr .qr-url { margin-top: 30px; font-size: 18px; max-width: 80%; }
+
+        /* Modal de resultados */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-overlay.active { display: flex; }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 32px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title { font-size: 24px; color: #202124; margin-bottom: 16px; }
+        
+        .score-display {
+            font-size: 48px;
+            color: #2e7d32;
+            font-weight: 500;
+            text-align: center;
+            margin: 24px 0;
+        }
+        
+        .score-breakdown { background: #f8f9fa; padding: 16px; border-radius: 8px; margin: 16px 0; }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        
+        .score-item:last-child { border-bottom: none; font-weight: 500; }
+        
+        .correct { color: #1e8e3e; }
+        .incorrect { color: #d93025; }
+        
+        .close-modal { width: 100%; margin-top: 16px; }
+        
+        .truncate {
+            max-width: 100px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .response-code-section {
+            margin-top: 20px;
+            padding: 16px;
+            background: #fff3e0;
+            border-radius: 8px;
+            border: 1px solid #ffcc80;
+        }
+        
+        .response-code-section h4 { color: #e65100; margin-bottom: 8px; font-size: 14px; }
+        .response-code-section p { font-size: 13px; color: #5f6368; margin-bottom: 12px; }
+        
+        .response-code {
+            background: #263238;
+            color: #80cbc4;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 11px;
+            word-break: break-all;
+            margin-bottom: 12px;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+        
+        .copy-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 8px;
+        }
+        
+        .copy-btn:hover { background: #f57c00; }
+        
+        .email-btn {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .email-btn:hover { background: #1565c0; }
+        
+        .copy-success { color: #1e8e3e; font-size: 13px; margin-top: 8px; display: none; }
+        
+        /* Clave de respuestas */
+        .answer-key { background: #f8f9fa; padding: 20px; border-radius: 8px; }
+        .answer-key h3 { color: #2e7d32; margin-bottom: 16px; }
+        .answer-key table { width: 100%; border-collapse: collapse; }
+        .answer-key th, .answer-key td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        .answer-key th { background: #e8f5e9; }
+        .answer-key .correct-answer { color: #2e7d32; font-weight: 500; }
+        
+        @media print {
+            body * { visibility: hidden; }
+            .print-qr, .print-qr * { visibility: visible; }
+            .print-qr { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 12px 8px; }
+            .header-card, .question-card { padding: 20px 16px; }
+            .header-card h1 { font-size: 24px; }
+            .admin-actions { flex-direction: column; }
+            .admin-tabs { flex-wrap: wrap; }
+            .admin-tab { flex: 1; text-align: center; padding: 10px 12px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <form id="diagnosticForm">
+            <!-- Encabezado -->
+            <div class="header-card">
+                <h1>Examen Diagnóstico</h1>
+                <h2 style="font-size: 18px; font-weight: 400; color: #5f6368;">Matemáticas Discretas</h2>
+                <p class="description">
+                    Este examen evalúa los conocimientos matemáticos previos necesarios para el curso de Matemáticas Discretas. 
+                    Responda todas las preguntas <strong>sin calculadora</strong>.<br><br>
+                    <strong>Tiempo estimado:</strong> 30 minutos
+                </p>
+                <p class="required-text">* Indica una pregunta obligatoria</p>
+            </div>
+
+            <!-- Datos del estudiante -->
+            <div class="question-card">
+                <div class="question-title">Nombre completo <span class="required">*</span></div>
+                <input type="text" class="text-input" name="nombre" placeholder="Tu respuesta" required>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">Correo electrónico institucional <span class="required">*</span></div>
+                <input type="email" class="text-input" name="correo" placeholder="ejemplo@universidad.edu.co" required>
+            </div>
+
+            <div class="question-card">
+                <div class="question-title">Carrera / Programa académico <span class="required">*</span></div>
+                <input type="text" class="text-input" name="carrera" placeholder="Ej: Ingeniería de Sistemas" required>
+            </div>
+
+            <!-- SECCIÓN I: ARITMÉTICA Y ÁLGEBRA -->
+            <div class="question-card section-header">
+                <h2>SECCIÓN I: ARITMÉTICA Y ÁLGEBRA BÁSICA (3 puntos)</h2>
+            </div>
+
+            <!-- P1: Jerarquía de operaciones -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">1.</span> El resultado de <strong>5 + 3 × 2²</strong> es: <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q1" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 32</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q1" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 17</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q1" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 64</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q1" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 21</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- P2: Fracciones -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">2.</span> El resultado de <strong>3/4 − 1/6</strong> es: <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q2" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 2/2</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q2" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 7/12</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q2" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 2/10</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q2" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 5/12</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- P3: Ecuación -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">3.</span> Si <strong>2(x + 3) = 14</strong>, entonces el valor de x es: <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q3" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 4</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q3" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 5.5</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q3" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 7</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q3" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 8</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- SECCIÓN II: TEORÍA DE NÚMEROS -->
+            <div class="question-card section-header">
+                <h2>SECCIÓN II: TEORÍA DE NÚMEROS (2 puntos)</h2>
+            </div>
+
+            <!-- P4: Residuo -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">4.</span> ¿Cuál es el <strong>residuo</strong> de dividir 47 entre 5? <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q4" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 9</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q4" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 2</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q4" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 7</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q4" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 5</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- P5: Primos y MCD -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">5.</span> El <strong>Máximo Común Divisor (MCD)</strong> de 18 y 24 es: <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q5" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 3</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q5" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 6</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q5" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 12</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q5" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 72</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- SECCIÓN III: CONJUNTOS BÁSICOS -->
+            <div class="question-card section-header">
+                <h2>SECCIÓN III: CONJUNTOS BÁSICOS (1.5 puntos)</h2>
+            </div>
+
+            <!-- P6: Intersección -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">6.</span> Dados los conjuntos <strong>A = {1, 2, 3, 4}</strong> y <strong>B = {3, 4, 5, 6}</strong>, ¿qué elementos tienen <strong>en común</strong>? <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q6" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) {1, 2, 3, 4, 5, 6}</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q6" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) {3, 4}</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q6" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) {1, 2, 5, 6}</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q6" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) {}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- P7: Unión - cantidad -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">7.</span> Con los mismos conjuntos A = {1, 2, 3, 4} y B = {3, 4, 5, 6}, ¿cuántos elementos hay <strong>en total sin repetir</strong>? <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q7" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 4</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q7" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 6</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q7" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 8</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q7" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 2</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- SECCIÓN IV: LÓGICA INTUITIVA -->
+            <div class="question-card section-header">
+                <h2>SECCIÓN IV: LÓGICA INTUITIVA (1.5 puntos)</h2>
+            </div>
+
+            <!-- P8: Razonamiento -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">8.</span> Si la afirmación <em>"Todos los perros ladran"</em> es <strong>VERDADERA</strong>, ¿cuál de las siguientes es <strong>FALSA</strong>? <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q8" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) Algunos perros ladran</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q8" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) Ningún perro ladra</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q8" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) Mi perro ladra</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q8" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) Al menos un perro ladra</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- P9: Negación -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">9.</span> La <strong>negación</strong> de la frase <em>"Todos los estudiantes aprobaron"</em> es: <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q9" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) Ningún estudiante aprobó</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q9" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) Al menos un estudiante no aprobó</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q9" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) Todos los estudiantes reprobaron</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q9" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) Algunos estudiantes aprobaron</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- SECCIÓN V: FUNCIONES Y PATRONES -->
+            <div class="question-card section-header">
+                <h2>SECCIÓN V: FUNCIONES Y PATRONES (2 puntos)</h2>
+            </div>
+
+            <!-- P10: Función -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">10.</span> Si <strong>f(x) = 3x − 2</strong>, entonces <strong>f(5)</strong> es igual a: <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q10" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 8</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q10" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 13</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q10" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 15</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q10" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 17</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- P11: Sucesión -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">11.</span> En la sucesión <strong>2, 6, 18, 54, ...</strong> el siguiente término es: <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q11" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 72</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q11" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 108</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q11" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 162</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q11" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 216</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- P12: Conteo -->
+            <div class="question-card">
+                <div class="question-title">
+                    <span class="question-number">12.</span> ¿De cuántas formas diferentes se pueden <strong>ordenar</strong> las letras A, B, C? <span class="required">*</span>
+                </div>
+                <ul class="options-list">
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q12" value="a" required>
+                        <span class="radio-custom"></span>
+                        <span class="option-label">a) 3</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q12" value="b">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">b) 6</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q12" value="c">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">c) 9</span>
+                    </li>
+                    <li class="option-item" onclick="selectOption(this)">
+                        <input type="radio" name="q12" value="d">
+                        <span class="radio-custom"></span>
+                        <span class="option-label">d) 27</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Botones -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn">Enviar</button>
+                <button type="button" class="clear-form" onclick="clearForm()">Borrar formulario</button>
+            </div>
+        </form>
+
+        <p class="footer-text">Examen Diagnóstico - Matemáticas Discretas</p>
+    </div>
+
+    <!-- Botón de administrador -->
+    <button class="admin-toggle" id="adminToggle" onclick="toggleAdmin()" title="Panel del Docente">📊</button>
+
+    <!-- Panel de administrador -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>📋 Panel del Docente - Matemáticas Discretas</h2>
+            <button class="close-admin" onclick="toggleAdmin()">×</button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="showTab('qr')">📱 Código QR</button>
+                <button class="admin-tab" onclick="showTab('responses')">📝 Respuestas</button>
+                <button class="admin-tab" onclick="showTab('import')">📥 Importar</button>
+                <button class="admin-tab" onclick="showTab('answers')">✅ Clave</button>
+            </div>
+            
+            <!-- Tab: QR -->
+            <div class="tab-content active" id="tab-qr">
+                <div class="qr-section">
+                    <div class="qr-container print-qr">
+                        <h2 class="qr-title">Examen Diagnóstico</h2>
+                        <p class="qr-subtitle">Matemáticas Discretas - Escanea para acceder</p>
+                        <div id="qrcode"></div>
+                        <div class="qr-url" id="qrUrl"></div>
+                    </div>
+                    
+                    <div class="qr-actions">
+                        <button class="admin-btn" onclick="showFullscreenQR()">🖥️ Proyectar</button>
+                        <button class="admin-btn" onclick="printQR()">🖨️ Imprimir</button>
+                        <button class="admin-btn" onclick="downloadQR()">💾 Descargar</button>
+                    </div>
+                    
+                    <div class="qr-instructions">
+                        <h4>📌 Instrucciones</h4>
+                        <ol>
+                            <li>Sube este archivo a <strong>Netlify</strong> (arrastra y suelta en app.netlify.com/drop)</li>
+                            <li>El QR se genera automáticamente con la URL</li>
+                            <li>Proyecta el QR en clase para los estudiantes</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="qr-warning" id="qrWarning" style="display:none;">
+                        ⚠️ <strong>Archivo local:</strong> Sube el formulario a internet para que funcione el QR.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab: Responses -->
+            <div class="tab-content" id="tab-responses">
+                <div class="response-count" id="responseCount">0 respuestas</div>
+                <div class="admin-actions">
+                    <button class="admin-btn" onclick="exportToCSV()">📥 Exportar CSV</button>
+                    <button class="admin-btn" onclick="exportToJSON()">📥 Exportar JSON</button>
+                    <button class="admin-btn danger" onclick="clearAllResponses()">🗑️ Borrar todas</button>
+                </div>
+                <div class="table-wrapper" id="responsesTable"></div>
+            </div>
+            
+            <!-- Tab: Import -->
+            <div class="tab-content" id="tab-import">
+                <div class="import-section">
+                    <h3>📥 Importar respuestas</h3>
+                    <p style="font-size:13px; color:#5f6368; margin-bottom:12px;">Pegue los códigos de los estudiantes (uno por línea):</p>
+                    <textarea class="import-textarea" id="importArea" placeholder="Pegue aquí los códigos..."></textarea>
+                    <button class="admin-btn success" onclick="importResponses()">✅ Importar</button>
+                </div>
+            </div>
+            
+            <!-- Tab: Answers -->
+            <div class="tab-content" id="tab-answers">
+                <div class="answer-key">
+                    <h3>✅ Clave de Respuestas</h3>
+                    <table>
+                        <tr>
+                            <th>Pregunta</th>
+                            <th>Tema</th>
+                            <th>Respuesta</th>
+                            <th>Explicación</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Jerarquía operaciones</td>
+                            <td class="correct-answer">b) 17</td>
+                            <td>5 + 3×4 = 5 + 12 = 17</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Fracciones</td>
+                            <td class="correct-answer">b) 7/12</td>
+                            <td>9/12 - 2/12 = 7/12</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Ecuación</td>
+                            <td class="correct-answer">a) 4</td>
+                            <td>2(x+3)=14 → x+3=7 → x=4</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Residuo</td>
+                            <td class="correct-answer">b) 2</td>
+                            <td>47 = 9×5 + 2</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>MCD</td>
+                            <td class="correct-answer">b) 6</td>
+                            <td>18=2×3², 24=2³×3, MCD=2×3=6</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Intersección</td>
+                            <td class="correct-answer">b) {3, 4}</td>
+                            <td>Elementos comunes a A y B</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Unión (cardinalidad)</td>
+                            <td class="correct-answer">b) 6</td>
+                            <td>{1,2,3,4,5,6} tiene 6 elementos</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>Lógica</td>
+                            <td class="correct-answer">b) Ningún perro ladra</td>
+                            <td>Contradice "Todos ladran"</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>Negación</td>
+                            <td class="correct-answer">b) Al menos uno no aprobó</td>
+                            <td>¬(∀x P(x)) ≡ ∃x ¬P(x)</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>Funciones</td>
+                            <td class="correct-answer">b) 13</td>
+                            <td>f(5) = 3(5) - 2 = 15 - 2 = 13</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>Sucesiones</td>
+                            <td class="correct-answer">c) 162</td>
+                            <td>×3 cada vez: 54×3 = 162</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>Conteo</td>
+                            <td class="correct-answer">b) 6</td>
+                            <td>3! = 3×2×1 = 6 permutaciones</td>
+                        </tr>
+                    </table>
+                    
+                    <h4 style="margin-top:20px; color:#2e7d32;">📊 Distribución de puntos</h4>
+                    <table style="margin-top:10px;">
+                        <tr><th>Sección</th><th>Preguntas</th><th>Puntos</th></tr>
+                        <tr><td>I. Aritmética y Álgebra</td><td>1, 2, 3</td><td>3 pts (1 c/u)</td></tr>
+                        <tr><td>II. Teoría de Números</td><td>4, 5</td><td>2 pts (1 c/u)</td></tr>
+                        <tr><td>III. Conjuntos Básicos</td><td>6, 7</td><td>1.5 pts (0.75 c/u)</td></tr>
+                        <tr><td>IV. Lógica Intuitiva</td><td>8, 9</td><td>1.5 pts (0.75 c/u)</td></tr>
+                        <tr><td>V. Funciones y Patrones</td><td>10, 11, 12</td><td>2 pts (0.67 c/u)</td></tr>
+                        <tr style="font-weight:bold; background:#e8f5e9;"><td>TOTAL</td><td>12 preguntas</td><td>10 puntos</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Pantalla completa -->
+    <div class="fullscreen-qr" id="fullscreenQR">
+        <button class="close-fullscreen" onclick="closeFullscreenQR()">×</button>
+        <h2 class="qr-title">Examen Diagnóstico - Matemáticas Discretas</h2>
+        <p class="qr-subtitle">Escanea el código QR con tu celular</p>
+        <div id="qrcode-fullscreen"></div>
+        <div class="qr-url" id="qrUrlFullscreen"></div>
+    </div>
+
+    <!-- Modal de resultados -->
+    <div class="modal-overlay" id="resultsModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Resultados del Diagnóstico</h2>
+            <div class="score-display" id="totalScore">0/10</div>
+            <div class="score-breakdown" id="scoreBreakdown"></div>
+            <div id="feedbackSection"></div>
+            
+            <div class="response-code-section">
+                <h4>📤 Envía tu resultado al profesor</h4>
+                <p>Copia el código y envíalo:</p>
+                <div class="response-code" id="responseCode"></div>
+                <button class="copy-btn" onclick="copyCode()">📋 Copiar</button>
+                <a class="email-btn" id="emailLink" href="#">✉️ Enviar correo</a>
+                <div class="copy-success" id="copySuccess">✓ Copiado</div>
+            </div>
+            
+            <button class="submit-btn close-modal" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const PROFESOR_EMAIL = 'profesor@universidad.edu.co';
+        const STORAGE_KEY = 'discretasDiagResponses';
+        
+        // Respuestas correctas
+        const correctAnswers = {
+            q1: 'b',   // 17
+            q2: 'b',   // 7/12
+            q3: 'a',   // 4
+            q4: 'b',   // 2
+            q5: 'b',   // 6
+            q6: 'b',   // {3,4}
+            q7: 'b',   // 6
+            q8: 'b',   // Ningún perro ladra
+            q9: 'b',   // Al menos uno no aprobó
+            q10: 'b',  // 13
+            q11: 'c',  // 162
+            q12: 'b'   // 6
+        };
+        
+        // Puntos por pregunta
+        const pointsPerQuestion = {
+            q1: 1, q2: 1, q3: 1,           // Sección I: 3 pts
+            q4: 1, q5: 1,                   // Sección II: 2 pts
+            q6: 0.75, q7: 0.75,            // Sección III: 1.5 pts
+            q8: 0.75, q9: 0.75,            // Sección IV: 1.5 pts
+            q10: 0.67, q11: 0.67, q12: 0.66 // Sección V: 2 pts
+        };
+        
+        let qrCodeInstance = null;
+        let qrCodeFullscreenInstance = null;
+
+        function initQR() {
+            const url = window.location.href.split('?')[0];
+            document.getElementById('qrUrl').textContent = url;
+            document.getElementById('qrUrlFullscreen').textContent = url;
+            
+            if (url.startsWith('file://')) {
+                document.getElementById('qrWarning').style.display = 'block';
+            }
+            
+            if (qrCodeInstance) { qrCodeInstance.clear(); qrCodeInstance.makeCode(url); }
+            else {
+                qrCodeInstance = new QRCode(document.getElementById('qrcode'), {
+                    text: url, width: 200, height: 200,
+                    colorDark: '#000000', colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+            
+            if (qrCodeFullscreenInstance) { qrCodeFullscreenInstance.clear(); qrCodeFullscreenInstance.makeCode(url); }
+            else {
+                qrCodeFullscreenInstance = new QRCode(document.getElementById('qrcode-fullscreen'), {
+                    text: url, width: 350, height: 350,
+                    colorDark: '#000000', colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            if (tabName === 'responses') updateResponsesTable();
+        }
+
+        function showFullscreenQR() { document.getElementById('fullscreenQR').classList.add('active'); }
+        function closeFullscreenQR() { document.getElementById('fullscreenQR').classList.remove('active'); }
+        function printQR() { window.print(); }
+        
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = 'qr-diagnostico-discretas.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+        }
+
+        function isAdminMode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('docente') === 'true' || urlParams.get('admin') === 'true';
+        }
+
+        if (isAdminMode()) document.getElementById('adminToggle').classList.add('visible');
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+                e.preventDefault();
+                document.getElementById('adminToggle').classList.add('visible');
+                toggleAdmin();
+            }
+            if (e.key === 'Escape') closeFullscreenQR();
+        });
+
+        function getStoredResponses() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveResponseLocal(response) {
+            const responses = getStoredResponses();
+            const exists = responses.some(r => r.timestamp === response.timestamp && r.nombre === response.nombre);
+            if (!exists) {
+                responses.push(response);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+            }
+            updateResponsesTable();
+        }
+
+        function encodeResponse(data) { return btoa(unescape(encodeURIComponent(JSON.stringify(data)))); }
+        
+        function decodeResponse(code) {
+            try { return JSON.parse(decodeURIComponent(escape(atob(code.trim())))); }
+            catch (e) { return null; }
+        }
+
+        function selectOption(element) { element.querySelector('input[type="radio"]').checked = true; }
+        
+        function clearForm() { if (confirm('¿Borrar respuestas?')) document.getElementById('diagnosticForm').reset(); }
+        
+        function closeModal() { document.getElementById('resultsModal').classList.remove('active'); }
+        
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('active');
+            if (panel.classList.contains('active')) { initQR(); updateResponsesTable(); }
+        }
+
+        function copyCode() {
+            navigator.clipboard.writeText(document.getElementById('responseCode').textContent).then(() => {
+                document.getElementById('copySuccess').style.display = 'block';
+                setTimeout(() => document.getElementById('copySuccess').style.display = 'none', 3000);
+            });
+        }
+
+        function importResponses() {
+            const codes = document.getElementById('importArea').value.split(/[\n,]+/).map(c => c.trim()).filter(c => c);
+            let imported = 0, errors = 0;
+            codes.forEach(code => {
+                const data = decodeResponse(code);
+                if (data && data.nombre) { saveResponseLocal(data); imported++; }
+                else errors++;
+            });
+            if (imported > 0) {
+                alert(`✅ ${imported} importada(s).${errors ? ` ⚠️ ${errors} error(es).` : ''}`);
+                document.getElementById('importArea').value = '';
+            } else alert('⚠️ No se pudo importar.');
+        }
+
+        function updateResponsesTable() {
+            const responses = getStoredResponses();
+            const container = document.getElementById('responsesTable');
+            document.getElementById('responseCount').textContent = `${responses.length} respuesta(s)`;
+
+            if (!responses.length) {
+                container.innerHTML = '<div class="no-responses">No hay respuestas aún.</div>';
+                return;
+            }
+
+            let html = `<table class="responses-table"><thead><tr>
+                <th>Fecha</th><th>Nombre</th><th>Correo</th><th>Carrera</th>
+                <th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th>
+                <th>P7</th><th>P8</th><th>P9</th><th>P10</th><th>P11</th><th>P12</th>
+                <th>NOTA</th>
+            </tr></thead><tbody>`;
+
+            responses.forEach(r => {
+                html += `<tr>
+                    <td style="white-space:nowrap;font-size:11px;">${r.timestamp||'-'}</td>
+                    <td>${r.nombre||'-'}</td>
+                    <td style="font-size:11px;">${r.correo||'-'}</td>
+                    <td>${r.carrera||'-'}</td>`;
+                
+                for (let i = 1; i <= 12; i++) {
+                    const key = 'q' + i;
+                    const isCorrect = r[key] === correctAnswers[key];
+                    html += `<td class="${isCorrect ? 'correct-cell' : 'incorrect-cell'}">${r[key] || '-'}</td>`;
+                }
+                
+                html += `<td style="font-weight:bold;text-align:center;font-size:14px;">${r.score||'-'}</td></tr>`;
+            });
+            container.innerHTML = html + '</tbody></table>';
+        }
+
+        function exportToCSV() {
+            const responses = getStoredResponses();
+            if (!responses.length) { alert('No hay respuestas.'); return; }
+            const headers = ['Fecha','Nombre','Correo','Carrera','P1','P2','P3','P4','P5','P6','P7','P8','P9','P10','P11','P12','Nota'];
+            const csv = [headers.join(';'), ...responses.map(r => [
+                `"${r.timestamp||''}"`,`"${r.nombre||''}"`,`"${r.correo||''}"`,`"${r.carrera||''}"`,
+                r.q1||'',r.q2||'',r.q3||'',r.q4||'',r.q5||'',r.q6||'',
+                r.q7||'',r.q8||'',r.q9||'',r.q10||'',r.q11||'',r.q12||'',
+                r.score||''
+            ].join(';'))].join('\n');
+            const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `diagnostico_discretas_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        }
+
+        function exportToJSON() {
+            const responses = getStoredResponses();
+            if (!responses.length) { alert('No hay respuestas.'); return; }
+            const blob = new Blob([JSON.stringify(responses,null,2)], {type:'application/json'});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `diagnostico_discretas_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        function clearAllResponses() {
+            if (confirm('¿Borrar TODAS las respuestas?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                updateResponsesTable();
+            }
+        }
+
+        document.getElementById('diagnosticForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            let score = 0;
+            let breakdown = [];
+
+            const responseData = {
+                timestamp: new Date().toLocaleString('es-CO'),
+                nombre: formData.get('nombre'),
+                correo: formData.get('correo'),
+                carrera: formData.get('carrera')
+            };
+
+            // Guardar respuestas y calcular puntaje
+            for (let i = 1; i <= 12; i++) {
+                const key = 'q' + i;
+                responseData[key] = formData.get(key);
+                if (responseData[key] === correctAnswers[key]) {
+                    score += pointsPerQuestion[key];
+                }
+            }
+
+            // Calcular por sección
+            let s1 = 0, s2 = 0, s3 = 0, s4 = 0, s5 = 0;
+            if (formData.get('q1') === correctAnswers.q1) s1 += 1;
+            if (formData.get('q2') === correctAnswers.q2) s1 += 1;
+            if (formData.get('q3') === correctAnswers.q3) s1 += 1;
+            if (formData.get('q4') === correctAnswers.q4) s2 += 1;
+            if (formData.get('q5') === correctAnswers.q5) s2 += 1;
+            if (formData.get('q6') === correctAnswers.q6) s3 += 0.75;
+            if (formData.get('q7') === correctAnswers.q7) s3 += 0.75;
+            if (formData.get('q8') === correctAnswers.q8) s4 += 0.75;
+            if (formData.get('q9') === correctAnswers.q9) s4 += 0.75;
+            if (formData.get('q10') === correctAnswers.q10) s5 += 0.67;
+            if (formData.get('q11') === correctAnswers.q11) s5 += 0.67;
+            if (formData.get('q12') === correctAnswers.q12) s5 += 0.66;
+
+            breakdown = [
+                {section: 'Aritmética y Álgebra', earned: s1, total: 3},
+                {section: 'Teoría de Números', earned: s2, total: 2},
+                {section: 'Conjuntos Básicos', earned: Math.round(s3*100)/100, total: 1.5},
+                {section: 'Lógica Intuitiva', earned: Math.round(s4*100)/100, total: 1.5},
+                {section: 'Funciones y Patrones', earned: Math.round(s5*100)/100, total: 2}
+            ];
+
+            responseData.score = Math.round(score * 10) / 10;
+
+            document.getElementById('responseCode').textContent = encodeResponse(responseData);
+            const subject = encodeURIComponent('Diagnóstico Discretas - ' + responseData.nombre);
+            const body = encodeURIComponent(`Nombre: ${responseData.nombre}\nNota: ${responseData.score}/10\n\nCódigo:\n${encodeResponse(responseData)}`);
+            document.getElementById('emailLink').href = `mailto:${PROFESOR_EMAIL}?subject=${subject}&body=${body}`;
+
+            document.getElementById('totalScore').textContent = responseData.score + '/10';
+            
+            let breakdownHTML = '';
+            breakdown.forEach(item => {
+                const cls = item.earned >= item.total * 0.5 ? 'correct' : 'incorrect';
+                breakdownHTML += `<div class="score-item"><span>${item.section}</span><span class="${cls}">${item.earned}/${item.total}</span></div>`;
+            });
+            breakdownHTML += `<div class="score-item"><span><strong>TOTAL</strong></span><span><strong>${responseData.score}/10</strong></span></div>`;
+            document.getElementById('scoreBreakdown').innerHTML = breakdownHTML;
+
+            let feedback = responseData.score >= 8 ? '<p style="color:#1e8e3e;margin-top:16px;">¡Excelente! Tienes buena base para Matemáticas Discretas.</p>' :
+                           responseData.score >= 6 ? '<p style="color:#f9ab00;margin-top:16px;">Buen nivel. Refuerza los temas con menor puntaje.</p>' :
+                           '<p style="color:#d93025;margin-top:16px;">Se recomienda repasar aritmética, álgebra y lógica básica antes del curso.</p>';
+            document.getElementById('feedbackSection').innerHTML = feedback;
+
+            document.getElementById('resultsModal').classList.add('active');
+        });
+
+        updateResponsesTable();
+    </script>
+</body>
+</html>
